@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  # Base de datos compartida para ambos microservicios
+  postgres-db:
+    image: postgres:15-alpine
+    container_name: postgres-examen
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Badboy22
+      POSTGRES_DB: prueba20262026
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - red-distribuida
+
+  # Servidor de Descubrimiento de Servicios (Consul)
+  consul-server:
+    image: hashicorp/consul:1.15
+    container_name: consul-examen
+    ports:
+      - "8500:8500"
+      - "8600:8600/udp"
+    command: "agent -dev -node=bootstrap -client=0.0.0.0 -ui"
+    networks:
+      - red-distribuida
+
+volumes:
+  pgdata:
+
+networks:
+  red-distribuida:
+    driver: bridge

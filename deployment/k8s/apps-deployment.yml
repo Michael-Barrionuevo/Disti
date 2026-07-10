@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-prestamos-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: app-prestamos
+  template:
+    metadata:
+      labels:
+        app: app-prestamos
+    spec:
+      containers:
+        - name: app-prestamos
+          image: tu-usuario-docker/app-prestamos:latest # Tag de la imagen compilada
+          imagePullPolicy: Never
+          env:
+            - name: QUARKUS_DATASOURCE_JDBC_URL
+              value: "jdbc:postgresql://postgres-service:5432/books20262026"
+          ports:
+            - containerPort: 8082
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-clientes-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: app-clientes
+  template:
+    metadata:
+      labels:
+        app: app-clientes
+    spec:
+      containers:
+        - name: app-clientes
+          image: tu-usuario-docker/app-clientes:latest
+          imagePullPolicy: Never
+          env:
+            - name: QUARKUS_DATASOURCE_JDBC_URL
+              value: "jdbc:postgresql://postgres-service:5432/books20262026"
+            - name: CONSUL_HOST
+              value: "consul-service"
+          ports:
+            - containerPort: 8081

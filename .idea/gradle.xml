@@ -7,6 +7,11 @@
         <option name="modules">
           <set>
             <option value="$PROJECT_DIR$" />
+            <option value="$PROJECT_DIR$/Deployment" />
+            <option value="$PROJECT_DIR$/app-clientes" />
+            <option value="$PROJECT_DIR$/app-prestamos" />
+            <option value="$PROJECT_DIR$/deployment" />
+            <option value="$PROJECT_DIR$/deployment/docker-compose" />
           </set>
         </option>
         <option name="myGradleHome" value="" />

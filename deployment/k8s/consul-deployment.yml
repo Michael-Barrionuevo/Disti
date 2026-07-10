@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: consul-server
+  namespace: default
+  labels:
+    app: consul-server
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: consul-server
+  template:
+    metadata:
+      labels:
+        app: consul-server
+    spec:
+      containers:
+        - name: consul
+          image: hashicorp/consul:1.15
+          args: ["agent", "-dev", "-client=0.0.0.0"]
+          ports:
+            - containerPort: 8500
+              name: ui-port
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: consul-service
+  namespace: default
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8500
+      targetPort: 8500
+  selector:
+    app: consul-server
